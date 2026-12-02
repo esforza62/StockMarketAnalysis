@@ -257,6 +257,7 @@
 {"as_of": "2026-11-06", "ticker": "CPAY", "earnings_date": "2027-02-03", "is_estimate": true}
 {"as_of": "2026-09-12", "ticker": "CPRT", "earnings_date": "2026-11-19", "is_estimate": true}
 {"as_of": "2026-11-18", "ticker": "CPRT", "earnings_date": "2026-12-01", "is_estimate": false}
+{"as_of": "2026-12-02", "ticker": "CPRT", "earnings_date": "2027-02-18", "is_estimate": true}
 {"as_of": "2026-09-12", "ticker": "CRM", "earnings_date": "2026-12-02", "is_estimate": true}
 {"as_of": "2026-11-11", "ticker": "CRM", "earnings_date": "2026-12-02", "is_estimate": false}
 {"as_of": "2026-09-12", "ticker": "CRWD", "earnings_date": "2026-12-01", "is_estimate": false}
@@ -670,6 +671,7 @@
 {"as_of": "2026-11-25", "ticker": "MCO", "earnings_date": "2027-02-17", "is_estimate": true}
 {"as_of": "2026-09-12", "ticker": "MDB", "earnings_date": "2026-12-01", "is_estimate": true}
 {"as_of": "2026-11-06", "ticker": "MDB", "earnings_date": "2026-12-01", "is_estimate": false}
+{"as_of": "2026-12-02", "ticker": "MDB", "earnings_date": "2027-03-02", "is_estimate": true}
 {"as_of": "2026-09-12", "ticker": "MDLZ", "earnings_date": "2026-10-27", "is_estimate": false}
 {"as_of": "2026-10-17", "ticker": "MDLZ", "earnings_date": "2026-10-29", "is_estimate": false}
 {"as_of": "2026-11-25", "ticker": "MDLZ", "earnings_date": "2027-02-02", "is_estimate": true}
@@ -708,6 +710,7 @@
 {"as_of": "2026-12-01", "ticker": "MRSH", "earnings_date": "2027-01-28", "is_estimate": true}
 {"as_of": "2026-09-12", "ticker": "MRVL", "earnings_date": "2026-12-01", "is_estimate": true}
 {"as_of": "2026-11-07", "ticker": "MRVL", "earnings_date": "2026-12-01", "is_estimate": false}
+{"as_of": "2026-12-02", "ticker": "MRVL", "earnings_date": "2027-03-04", "is_estimate": true}
 {"as_of": "2026-09-12", "ticker": "MS", "earnings_date": "2026-10-14", "is_estimate": false}
 {"as_of": "2026-10-17", "ticker": "MS", "earnings_date": "2027-01-14", "is_estimate": true}
 {"as_of": "2026-11-25", "ticker": "MS", "earnings_date": "2027-01-14", "is_estimate": false}
@@ -749,6 +752,7 @@
 {"as_of": "2026-12-01", "ticker": "NFLX", "earnings_date": "2027-01-19", "is_estimate": false}
 {"as_of": "2026-09-12", "ticker": "NIO", "earnings_date": "2026-11-24", "is_estimate": true}
 {"as_of": "2026-11-18", "ticker": "NIO", "earnings_date": "2026-12-01", "is_estimate": false}
+{"as_of": "2026-12-02", "ticker": "NIO", "earnings_date": "2027-03-09", "is_estimate": true}
 {"as_of": "2026-09-12", "ticker": "NKE", "earnings_date": "2026-10-01", "is_estimate": false}
 {"as_of": "2026-10-03", "ticker": "NKE", "earnings_date": "2026-12-17", "is_estimate": true}
 {"as_of": "2026-11-21", "ticker": "NKE", "earnings_date": "2026-12-17", "is_estimate": false}
@@ -761,6 +765,7 @@
 {"as_of": "2026-11-25", "ticker": "NOW", "earnings_date": "2027-01-27", "is_estimate": false}
 {"as_of": "2026-12-01", "ticker": "NOW", "earnings_date": "2027-01-27", "is_estimate": true}
 {"as_of": "2026-09-12", "ticker": "NTAP", "earnings_date": "2026-12-01", "is_estimate": false}
+{"as_of": "2026-12-02", "ticker": "NTAP", "earnings_date": "2027-03-04", "is_estimate": true}
 {"as_of": "2026-09-12", "ticker": "NTRS", "earnings_date": "2026-10-21", "is_estimate": false}
 {"as_of": "2026-10-23", "ticker": "NTRS", "earnings_date": "2027-01-21", "is_estimate": false}
 {"as_of": "2026-09-12", "ticker": "NVAX", "earnings_date": "2026-11-05", "is_estimate": true}
@@ -782,6 +787,7 @@
 {"as_of": "2026-11-25", "ticker": "ODFL", "earnings_date": "2027-02-03", "is_estimate": true}
 {"as_of": "2026-12-01", "ticker": "ODFL", "earnings_date": "2027-02-03", "is_estimate": false}
 {"as_of": "2026-09-12", "ticker": "OKTA", "earnings_date": "2026-12-01", "is_estimate": false}
+{"as_of": "2026-12-02", "ticker": "OKTA", "earnings_date": "2027-03-03", "is_estimate": true}
 {"as_of": "2026-09-12", "ticker": "ON", "earnings_date": "2026-11-02", "is_estimate": true}
 {"as_of": "2026-10-17", "ticker": "ON", "earnings_date": "2026-11-02", "is_estimate": false}
 {"as_of": "2026-11-25", "ticker": "ON", "earnings_date": "2027-02-08", "is_estimate": true}
@@ -811,6 +817,7 @@
 {"as_of": "2026-09-12", "ticker": "PDD", "earnings_date": "2026-11-18", "is_estimate": true}
 {"as_of": "2026-11-13", "ticker": "PDD", "earnings_date": "2026-11-19", "is_estimate": false}
 {"as_of": "2026-12-01", "ticker": "PDD", "earnings_date": "2027-03-25", "is_estimate": false}
+{"as_of": "2026-12-02", "ticker": "PDD", "earnings_date": "2027-03-25", "is_estimate": true}
 {"as_of": "2026-09-12", "ticker": "PEP", "earnings_date": "2026-10-08", "is_estimate": false}
 {"as_of": "2026-11-25", "ticker": "PEP", "earnings_date": "2027-02-02", "is_estimate": true}
 {"as_of": "2026-12-01", "ticker": "PEP", "earnings_date": "2027-02-02", "is_estimate": false}

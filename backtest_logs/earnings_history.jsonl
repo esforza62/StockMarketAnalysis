@@ -317,6 +317,7 @@
 {"as_of": "2026-09-12", "ticker": "DG", "earnings_date": "2026-08-27", "is_estimate": false}
 {"as_of": "2026-11-03", "ticker": "DG", "earnings_date": "2026-12-03", "is_estimate": true}
 {"as_of": "2026-11-06", "ticker": "DG", "earnings_date": "2026-12-03", "is_estimate": false}
+{"as_of": "2026-12-04", "ticker": "DG", "earnings_date": "2027-03-11", "is_estimate": true}
 {"as_of": "2026-09-12", "ticker": "DHI", "earnings_date": "2026-10-29", "is_estimate": false}
 {"as_of": "2026-10-31", "ticker": "DHI", "earnings_date": "2027-01-19", "is_estimate": false}
 {"as_of": "2026-09-12", "ticker": "DIS", "earnings_date": "2026-11-12", "is_estimate": true}
@@ -332,6 +333,7 @@
 {"as_of": "2026-11-25", "ticker": "DKNG", "earnings_date": "2027-02-11", "is_estimate": true}
 {"as_of": "2026-09-12", "ticker": "DOCU", "earnings_date": "2026-12-03", "is_estimate": true}
 {"as_of": "2026-11-20", "ticker": "DOCU", "earnings_date": "2026-12-03", "is_estimate": false}
+{"as_of": "2026-12-04", "ticker": "DOCU", "earnings_date": "2027-03-16", "is_estimate": true}
 {"as_of": "2026-09-12", "ticker": "DPZ", "earnings_date": "2026-10-13", "is_estimate": false}
 {"as_of": "2026-11-25", "ticker": "DPZ", "earnings_date": "2027-02-22", "is_estimate": false}
 {"as_of": "2026-09-12", "ticker": "DXCM", "earnings_date": "2026-10-29", "is_estimate": false}
@@ -939,6 +941,7 @@
 {"as_of": "2026-11-03", "ticker": "RTX", "earnings_date": "2027-01-26", "is_estimate": true}
 {"as_of": "2026-12-04", "ticker": "RTX", "earnings_date": "2027-01-26", "is_estimate": false}
 {"as_of": "2026-09-12", "ticker": "RY", "earnings_date": "2026-12-03", "is_estimate": false}
+{"as_of": "2026-12-04", "ticker": "RY", "earnings_date": "2027-02-25", "is_estimate": true}
 {"as_of": "2026-09-12", "ticker": "SBUX", "earnings_date": "2026-10-28", "is_estimate": true}
 {"as_of": "2026-10-09", "ticker": "SBUX", "earnings_date": "2026-10-29", "is_estimate": false}
 {"as_of": "2026-10-31", "ticker": "SBUX", "earnings_date": "2027-01-27", "is_estimate": true}
@@ -1102,6 +1105,7 @@
 {"as_of": "2026-09-12", "ticker": "UL", "earnings_date": "2026-07-28", "is_estimate": false}
 {"as_of": "2026-11-25", "ticker": "UL", "earnings_date": "2027-02-11", "is_estimate": false}
 {"as_of": "2026-09-12", "ticker": "ULTA", "earnings_date": "2026-12-03", "is_estimate": false}
+{"as_of": "2026-12-04", "ticker": "ULTA", "earnings_date": "2027-03-11", "is_estimate": true}
 {"as_of": "2026-09-12", "ticker": "UNH", "earnings_date": "2026-10-27", "is_estimate": true}
 {"as_of": "2026-09-16", "ticker": "UNH", "earnings_date": "2026-10-13", "is_estimate": false}
 {"as_of": "2026-10-17", "ticker": "UNH", "earnings_date": "2027-01-12", "is_estimate": false}
@@ -1122,6 +1126,7 @@
 {"as_of": "2026-10-29", "ticker": "V", "earnings_date": "2027-01-26", "is_estimate": true}
 {"as_of": "2026-09-12", "ticker": "VEEV", "earnings_date": "2026-11-25", "is_estimate": true}
 {"as_of": "2026-11-13", "ticker": "VEEV", "earnings_date": "2026-12-03", "is_estimate": false}
+{"as_of": "2026-12-04", "ticker": "VEEV", "earnings_date": "2027-03-10", "is_estimate": true}
 {"as_of": "2026-09-12", "ticker": "VFS", "earnings_date": "2026-09-17", "is_estimate": true}
 {"as_of": "2026-09-18", "ticker": "VFS", "earnings_date": "2026-09-18", "is_estimate": true}
 {"as_of": "2026-09-19", "ticker": "VFS", "earnings_date": "2026-09-21", "is_estimate": true}

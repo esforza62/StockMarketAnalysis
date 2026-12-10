@@ -155,6 +155,7 @@
 {"as_of": "2026-09-24", "ticker": "AZO", "earnings_date": "2026-12-08", "is_estimate": true}
 {"as_of": "2026-11-12", "ticker": "AZO", "earnings_date": "2026-11-21", "is_estimate": false}
 {"as_of": "2026-11-13", "ticker": "AZO", "earnings_date": "2026-12-08", "is_estimate": false}
+{"as_of": "2026-12-10", "ticker": "AZO", "earnings_date": "2027-03-02", "is_estimate": true}
 {"as_of": "2026-09-12", "ticker": "BA", "earnings_date": "2026-10-28", "is_estimate": false}
 {"as_of": "2026-10-01", "ticker": "BA", "earnings_date": "2026-10-27", "is_estimate": false}
 {"as_of": "2026-10-29", "ticker": "BA", "earnings_date": "2027-01-26", "is_estimate": true}
@@ -231,6 +232,7 @@
 {"as_of": "2026-09-12", "ticker": "CCL", "earnings_date": "2026-09-28", "is_estimate": true}
 {"as_of": "2026-09-16", "ticker": "CCL", "earnings_date": "2026-09-29", "is_estimate": false}
 {"as_of": "2026-10-01", "ticker": "CCL", "earnings_date": "2026-12-18", "is_estimate": true}
+{"as_of": "2026-12-10", "ticker": "CCL", "earnings_date": "2026-12-18", "is_estimate": false}
 {"as_of": "2026-09-12", "ticker": "CDNS", "earnings_date": "2026-10-26", "is_estimate": true}
 {"as_of": "2026-10-06", "ticker": "CDNS", "earnings_date": "2026-10-26", "is_estimate": false}
 {"as_of": "2026-11-25", "ticker": "CDNS", "earnings_date": "2027-02-18", "is_estimate": true}
@@ -261,6 +263,7 @@
 {"as_of": "2026-11-25", "ticker": "CME", "earnings_date": "2027-02-03", "is_estimate": true}
 {"as_of": "2026-12-01", "ticker": "CME", "earnings_date": "2027-02-03", "is_estimate": false}
 {"as_of": "2026-12-08", "ticker": "CME", "earnings_date": "2027-02-03", "is_estimate": true}
+{"as_of": "2026-12-10", "ticker": "CME", "earnings_date": "2027-02-03", "is_estimate": false}
 {"as_of": "2026-09-12", "ticker": "CMG", "earnings_date": "2026-10-28", "is_estimate": false}
 {"as_of": "2026-11-25", "ticker": "CMG", "earnings_date": "2027-02-09", "is_estimate": true}
 {"as_of": "2026-09-12", "ticker": "COF", "earnings_date": "2026-10-20", "is_estimate": false}
@@ -731,6 +734,7 @@
 {"as_of": "2026-09-12", "ticker": "LULU", "earnings_date": "2026-09-03", "is_estimate": false}
 {"as_of": "2026-11-03", "ticker": "LULU", "earnings_date": "2026-12-10", "is_estimate": true}
 {"as_of": "2026-11-25", "ticker": "LULU", "earnings_date": "2026-12-08", "is_estimate": false}
+{"as_of": "2026-12-10", "ticker": "LULU", "earnings_date": "2027-03-16", "is_estimate": true}
 {"as_of": "2026-09-12", "ticker": "LVS", "earnings_date": "2026-10-21", "is_estimate": true}
 {"as_of": "2026-10-17", "ticker": "LVS", "earnings_date": "2026-10-21", "is_estimate": false}
 {"as_of": "2026-11-03", "ticker": "LVS", "earnings_date": "2027-01-27", "is_estimate": true}
@@ -959,6 +963,7 @@
 {"as_of": "2026-10-21", "ticker": "PLD", "earnings_date": "2027-01-20", "is_estimate": true}
 {"as_of": "2026-11-25", "ticker": "PLD", "earnings_date": "2027-01-20", "is_estimate": false}
 {"as_of": "2026-12-08", "ticker": "PLD", "earnings_date": "2027-01-20", "is_estimate": true}
+{"as_of": "2026-12-10", "ticker": "PLD", "earnings_date": "2027-01-21", "is_estimate": false}
 {"as_of": "2026-09-12", "ticker": "PLTR", "earnings_date": "2026-11-02", "is_estimate": true}
 {"as_of": "2026-10-13", "ticker": "PLTR", "earnings_date": "2026-11-02", "is_estimate": false}
 {"as_of": "2026-11-04", "ticker": "PLTR", "earnings_date": "2027-02-01", "is_estimate": true}
@@ -1096,6 +1101,7 @@
 {"as_of": "2026-09-12", "ticker": "SNPS", "earnings_date": "2026-08-26", "is_estimate": false}
 {"as_of": "2026-11-03", "ticker": "SNPS", "earnings_date": "2026-12-09", "is_estimate": true}
 {"as_of": "2026-11-06", "ticker": "SNPS", "earnings_date": "2026-12-08", "is_estimate": false}
+{"as_of": "2026-12-10", "ticker": "SNPS", "earnings_date": "2027-02-24", "is_estimate": true}
 {"as_of": "2026-09-12", "ticker": "SOFI", "earnings_date": "2026-10-27", "is_estimate": false}
 {"as_of": "2026-11-03", "ticker": "SOFI", "earnings_date": "2027-01-29", "is_estimate": true}
 {"as_of": "2026-12-01", "ticker": "SOFI", "earnings_date": "2027-01-29", "is_estimate": false}

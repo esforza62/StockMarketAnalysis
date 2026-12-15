@@ -865,6 +865,7 @@
 {"as_of": "2026-10-22", "ticker": "NFLX", "earnings_date": "2027-01-19", "is_estimate": true}
 {"as_of": "2026-12-01", "ticker": "NFLX", "earnings_date": "2027-01-19", "is_estimate": false}
 {"as_of": "2026-12-08", "ticker": "NFLX", "earnings_date": "2027-01-19", "is_estimate": true}
+{"as_of": "2026-12-15", "ticker": "NFLX", "earnings_date": "2027-01-21", "is_estimate": false}
 {"as_of": "2026-09-12", "ticker": "NIO", "earnings_date": "2026-11-24", "is_estimate": true}
 {"as_of": "2026-11-18", "ticker": "NIO", "earnings_date": "2026-12-01", "is_estimate": false}
 {"as_of": "2026-12-02", "ticker": "NIO", "earnings_date": "2027-03-09", "is_estimate": true}
@@ -912,6 +913,7 @@
 {"as_of": "2026-11-25", "ticker": "ON", "earnings_date": "2027-02-08", "is_estimate": true}
 {"as_of": "2026-09-12", "ticker": "ORCL", "earnings_date": "2026-12-10", "is_estimate": true}
 {"as_of": "2026-10-13", "ticker": "ORCL", "earnings_date": "2026-12-14", "is_estimate": false}
+{"as_of": "2026-12-15", "ticker": "ORCL", "earnings_date": "2027-03-11", "is_estimate": true}
 {"as_of": "2026-09-12", "ticker": "ORLY", "earnings_date": "2026-10-28", "is_estimate": true}
 {"as_of": "2026-10-03", "ticker": "ORLY", "earnings_date": "2026-10-28", "is_estimate": false}
 {"as_of": "2026-11-25", "ticker": "ORLY", "earnings_date": "2027-02-10", "is_estimate": true}
@@ -1207,6 +1209,7 @@
 {"as_of": "2026-11-03", "ticker": "TRV", "earnings_date": "2027-01-20", "is_estimate": true}
 {"as_of": "2026-12-01", "ticker": "TRV", "earnings_date": "2027-01-20", "is_estimate": false}
 {"as_of": "2026-12-08", "ticker": "TRV", "earnings_date": "2027-01-20", "is_estimate": true}
+{"as_of": "2026-12-15", "ticker": "TRV", "earnings_date": "2027-01-21", "is_estimate": false}
 {"as_of": "2026-09-12", "ticker": "TSCO", "earnings_date": "2026-10-22", "is_estimate": true}
 {"as_of": "2026-10-13", "ticker": "TSCO", "earnings_date": "2026-10-22", "is_estimate": false}
 {"as_of": "2026-11-03", "ticker": "TSCO", "earnings_date": "2027-01-28", "is_estimate": true}

@@ -443,6 +443,7 @@
 {"as_of": "2026-11-03", "ticker": "FBP", "earnings_date": "2027-01-27", "is_estimate": true}
 {"as_of": "2026-11-25", "ticker": "FBP", "earnings_date": "2027-01-27", "is_estimate": false}
 {"as_of": "2026-12-08", "ticker": "FBP", "earnings_date": "2027-01-27", "is_estimate": true}
+{"as_of": "2026-12-17", "ticker": "FBP", "earnings_date": "2027-01-27", "is_estimate": false}
 {"as_of": "2026-09-12", "ticker": "FDS", "earnings_date": "2026-09-30", "is_estimate": false}
 {"as_of": "2026-10-02", "ticker": "FDS", "earnings_date": "2026-12-17", "is_estimate": true}
 {"as_of": "2026-11-24", "ticker": "FDS", "earnings_date": "2026-12-17", "is_estimate": false}
@@ -962,6 +963,7 @@
 {"as_of": "2026-11-27", "ticker": "PGR", "earnings_date": "2027-01-27", "is_estimate": true}
 {"as_of": "2026-12-01", "ticker": "PGR", "earnings_date": "2027-01-27", "is_estimate": false}
 {"as_of": "2026-12-08", "ticker": "PGR", "earnings_date": "2027-01-27", "is_estimate": true}
+{"as_of": "2026-12-17", "ticker": "PGR", "earnings_date": "2027-01-27", "is_estimate": false}
 {"as_of": "2026-09-12", "ticker": "PHM", "earnings_date": "2026-10-22", "is_estimate": false}
 {"as_of": "2026-11-03", "ticker": "PHM", "earnings_date": "2027-01-28", "is_estimate": true}
 {"as_of": "2026-12-04", "ticker": "PHM", "earnings_date": "2027-01-28", "is_estimate": false}

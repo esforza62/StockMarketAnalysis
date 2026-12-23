@@ -346,6 +346,7 @@
 {"as_of": "2026-11-03", "ticker": "DAL", "earnings_date": "2027-01-13", "is_estimate": true}
 {"as_of": "2026-11-25", "ticker": "DAL", "earnings_date": "2027-01-13", "is_estimate": false}
 {"as_of": "2026-12-01", "ticker": "DAL", "earnings_date": "2027-01-13", "is_estimate": true}
+{"as_of": "2026-12-23", "ticker": "DAL", "earnings_date": "2027-01-12", "is_estimate": false}
 {"as_of": "2026-09-12", "ticker": "DASH", "earnings_date": "2026-11-04", "is_estimate": true}
 {"as_of": "2026-10-13", "ticker": "DASH", "earnings_date": "2026-11-04", "is_estimate": false}
 {"as_of": "2026-10-30", "ticker": "DASH", "earnings_date": "2026-10-29", "is_estimate": false}
@@ -842,6 +843,7 @@
 {"as_of": "2026-10-17", "ticker": "MS", "earnings_date": "2027-01-14", "is_estimate": true}
 {"as_of": "2026-11-25", "ticker": "MS", "earnings_date": "2027-01-14", "is_estimate": false}
 {"as_of": "2026-12-08", "ticker": "MS", "earnings_date": "2027-01-14", "is_estimate": true}
+{"as_of": "2026-12-23", "ticker": "MS", "earnings_date": "2027-01-14", "is_estimate": false}
 {"as_of": "2026-09-12", "ticker": "MSCI", "earnings_date": "2026-10-20", "is_estimate": false}
 {"as_of": "2026-11-03", "ticker": "MSCI", "earnings_date": "2027-01-26", "is_estimate": false}
 {"as_of": "2026-09-12", "ticker": "MSFT", "earnings_date": "2026-10-28", "is_estimate": true}

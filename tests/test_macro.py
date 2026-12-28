@@ -134,12 +134,39 @@ _days_left = (_through - _today).days
 check(
     f"13. the committed calendar still covers today "
     f"(through {real['covers_through']}, {_days_left}d left) -- if this fails, "
-    f"refresh smc_regime/data/macro_calendar.json from the economic calendar feed",
+    f"put the new year's dates in smc_regime/macro_calendar_build.py and run it",
     not macro.calendar_expired(real, _today),
 )
-if 0 <= _days_left <= 10:
-    print(f"    NOTE: calendar expires in {_days_left} day(s) -- top it up soon; "
-          "the feed publishes about a month ahead")
+if 0 <= _days_left <= macro.EXPIRY_WARNING_DAYS:
+    print(f"    NOTE: calendar expires in {_days_left} day(s) -- next year's schedules are out by October")
+
+check(
+    "13b. days_left counts to the last day, and an absent calendar has none",
+    macro.days_left({"covers_through": "2027-12-31"}, datetime(2027, 12, 31, 23, tzinfo=timezone.utc)) == 0
+    and macro.days_left({"covers_through": "2027-12-31"}, datetime(2028, 1, 1, tzinfo=timezone.utc)) == -1
+    and macro.days_left({"events": []}) == -1,
+)
+
+from smc_regime import macro_calendar_build as build  # noqa: E402
+
+_built = build.build()
+check(
+    "13c. the committed calendar is what the builder writes",
+    _built["events"] == real["events"] and _built["covers_through"] == real["covers_through"],
+)
+_ny = [(datetime.fromisoformat(e["at"].replace("Z", "+00:00")).astimezone(build.NEW_YORK), e) for e in _built["events"]]
+check(
+    "13d. every release is on a weekday at its New York time, summer and winter",
+    all(t.weekday() < 5 for t, _ in _ny)
+    and {t.strftime("%H:%M") for t, e in _ny if e["category"] in ("jobs", "inflation")} == {"08:30"}
+    and {t.strftime("%H:%M") for t, e in _ny if e["title"].startswith("ISM")} == {"10:00"},
+)
+check(
+    "13e. a full year: twelve of every monthly report, eight Fed meetings",
+    all(len(days) == 12 for _, _, _, days in build.MONTHLY)
+    and sum(e["title"] == "Fed Interest Rate Decision" for e in _built["events"]) == 8
+    and build.business_day(2027, 1, 1).isoformat() == "2027-01-04",
+)
 
 # ---- level parsing -----------------------------------------------------
 # Both of these produce a plausible-looking wrong number rather than an

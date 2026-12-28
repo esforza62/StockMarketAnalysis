@@ -252,6 +252,7 @@ def _macro_payload(conn) -> dict:
         "events": macro_module.upcoming(calendar),
         "covers_through": calendar.get("covers_through"),
         "expired": macro_module.calendar_expired(calendar),
+        "not_covered": calendar.get("not_covered") or [],
     }
 
 

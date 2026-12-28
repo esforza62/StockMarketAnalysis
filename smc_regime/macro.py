@@ -8,15 +8,12 @@ depends on. That matters: this runs in the same nightly, and adding a second
 call against the brittle endpoint is how a 400-ticker batch starts getting
 rate-limited.
 
-EVENTS come from a committed file, because the nightly runs in GitHub
-Actions where no MCP server is available, and the primary sources
-(federalreserve.gov, bls.gov) are not reachable from the dev environment
-either. The file is seeded from a calendar feed and checked in, the same
-pattern as data/exchange_cache.json. It is NOT refreshed by the nightly.
+EVENTS come from a committed file, written by macro_calendar_build.py from
+the year's official release schedules. It is NOT refreshed by the nightly.
 
-THE CALENDAR EXPIRES. The feed it is seeded from only publishes about a
-month ahead, so this needs topping up monthly -- not annually, as the
-publication schedules of the FOMC and BLS might suggest. A stale calendar
+THE CALENDAR EXPIRES at the end of the year it was written for. The new
+schedules are out by October; the nightly warns from EXPIRY_WARNING_DAYS
+before the end, and the test suite fails after it. A stale calendar
 is worse than none: "no Fed meeting scheduled" reads as reassurance when
 it actually means nobody refreshed the file. So `covers_through` is
 carried all the way to the page, every consumer is expected to show it,
@@ -40,6 +37,7 @@ _CALENDAR_PATH = Path(__file__).parent / "data" / "macro_calendar.json"
 _CHART_URL = "https://query1.finance.yahoo.com/v8/finance/chart/{symbol}"
 _HEADERS = {"User-Agent": "Mozilla/5.0"}
 _TIMEOUT = 20
+EXPIRY_WARNING_DAYS = 45
 
 # Symbol -> (display label, unit). Ordered: the page renders them in this
 # order, slowest-moving first, because the page is baked at publish time
@@ -262,6 +260,15 @@ def calendar_expired(calendar: dict, now: datetime | None = None) -> bool:
     return now.date() > datetime.fromisoformat(through).date()
 
 
+def days_left(calendar: dict, now: datetime | None = None) -> int:
+    """Days the schedule still covers after today; negative once expired or absent."""
+    through = calendar.get("covers_through")
+    if not through:
+        return -1
+    now = now or datetime.now(timezone.utc)
+    return (datetime.fromisoformat(through).date() - now.date()).days
+
+
 def upcoming(calendar: dict, now: datetime | None = None, days: int = 14) -> list[dict]:
     """Events from now through `days` ahead, soonest first.
 
@@ -293,6 +300,7 @@ def snapshot(days: int = 14) -> dict:
         "events": upcoming(calendar, days=days),
         "covers_through": calendar.get("covers_through"),
         "expired": calendar_expired(calendar),
+        "not_covered": calendar.get("not_covered") or [],
     }
 
 

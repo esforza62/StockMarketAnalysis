@@ -7,6 +7,8 @@ import re
 import pandas as pd
 import requests
 
+from .bar_store import BarStore
+
 _DAILY_URL = "https://api.tiingo.com/tiingo/daily/{ticker}/prices"
 _IEX_URL = "https://api.tiingo.com/iex/{ticker}/prices"
 
@@ -63,6 +65,17 @@ def _period_to_start(period: str, end: pd.Timestamp) -> pd.Timestamp:
     if unit == "mo":
         return end - pd.DateOffset(months=n)
     return end - pd.DateOffset(years=n)
+
+
+# Bars kept between runs (see bar_store.py). Off unless a caller turns it on:
+# the nightly does, everything else keeps downloading what it asks for.
+_store: BarStore | None = None
+
+
+def use_store(store: BarStore | None) -> None:
+    """Serve fetch_ohlcv from `store`, downloading only what it lacks; None turns it off."""
+    global _store
+    _store = store
 
 
 def _fetch_chunk(ticker: str, interval: str, start: pd.Timestamp, end: pd.Timestamp, token: str) -> pd.DataFrame:
@@ -141,6 +154,21 @@ def _resample_weekly(df: pd.DataFrame) -> pd.DataFrame:
     return weekly.dropna()
 
 
+def _download(ticker: str, interval: str, start: pd.Timestamp, end: pd.Timestamp, token: str) -> pd.DataFrame:
+    """Every bar from start to end, in as many requests as the row cap needs."""
+    chunk_days = _INTRADAY_CHUNK_DAYS.get(interval, _DEFAULT_INTRADAY_CHUNK_DAYS)
+    if interval == "1d" or (end - start).days <= chunk_days:
+        return _fetch_chunk(ticker, interval, start, end, token)
+    chunks = []
+    chunk_start = start
+    while chunk_start < end:
+        chunk_end = min(chunk_start + pd.Timedelta(days=chunk_days), end)
+        chunks.append(_fetch_chunk(ticker, interval, chunk_start, chunk_end, token))
+        chunk_start = chunk_end + pd.Timedelta(days=1)
+    df = pd.concat(chunks) if chunks else pd.DataFrame(columns=["Open", "High", "Low", "Close", "Volume"])
+    return df[~df.index.duplicated(keep="first")].sort_index()
+
+
 def fetch_ohlcv(ticker: str, period: str = "1y", interval: str = "1d", start_date: str | None = None) -> pd.DataFrame:
     """Fetch OHLCV history for a ticker from Tiingo (EOD for daily, IEX for
     intraday, resampled from daily for weekly).
@@ -155,20 +183,11 @@ def fetch_ohlcv(ticker: str, period: str = "1y", interval: str = "1d", start_dat
     token = _api_key()
     end = pd.Timestamp.now(tz="UTC").normalize()
     start = pd.Timestamp(start_date, tz="UTC") if start_date else _period_to_start(period, end)
-    chunk_days = _INTRADAY_CHUNK_DAYS.get(interval, _DEFAULT_INTRADAY_CHUNK_DAYS)
 
-    if interval == "1d" or (end - start).days <= chunk_days:
-        df = _fetch_chunk(ticker, interval, start, end, token)
-    else:
-        chunks = []
-        chunk_start = start
-        while chunk_start < end:
-            chunk_end = min(chunk_start + pd.Timedelta(days=chunk_days), end)
-            chunks.append(_fetch_chunk(ticker, interval, chunk_start, chunk_end, token))
-            chunk_start = chunk_end + pd.Timedelta(days=1)
-        df = pd.concat(chunks) if chunks else pd.DataFrame(columns=["Open", "High", "Low", "Close", "Volume"])
-        df = df[~df.index.duplicated(keep="first")].sort_index()
+    def download(since: pd.Timestamp, until: pd.Timestamp) -> pd.DataFrame:
+        return _download(ticker, interval, since, until, token)
 
+    df = _store.get(ticker, interval, start, end, download) if _store is not None else download(start, end)
     if df.empty:
         raise ValueError(f"No data returned for {ticker!r} (period={period!r}, interval={interval!r})")
     return df

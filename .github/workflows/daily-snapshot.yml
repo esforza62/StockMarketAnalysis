@@ -35,10 +35,61 @@ jobs:
 
       - run: pip install -r requirements.txt
 
-      - name: Run daily snapshot
+      # The price bars of the last run (smc_regime/bar_store.py), so tonight
+      # downloads a week of bars per ticker instead of its whole history:
+      # doing the latter used Tiingo's 40 GB a month up by the 25th. Without
+      # them (first run, or none for 7 days) everything is downloaded once.
+      # Encrypted because they are Tiingo's data and anyone who can open a
+      # pull request on a public repository can read its caches. A changed
+      # API key just means one full download.
+      - name: Restore price bars
+        uses: actions/cache/restore@v4
+        with:
+          path: bars.tar.enc
+          key: bars-v1-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: bars-v1-
+
+      - name: Unpack price bars
+        shell: bash
         env:
           TIINGO_API_KEY: ${{ secrets.TIINGO_API_KEY }}
-        run: python -m smc_regime.daily_snapshot --intervals 1d,1h,1w,15m --start-date 2019-01-01 --rolling-intervals 15m
+        run: |
+          mkdir -p .cache
+          if [ ! -f bars.tar.enc ]; then
+            echo "no stored bars: downloading everything once"
+          elif ! openssl enc -d -aes-256-cbc -pbkdf2 -pass env:TIINGO_API_KEY -in bars.tar.enc | tar -x -C .cache; then
+            echo "::warning::stored bars unreadable: downloading everything once"
+            rm -rf .cache/bars
+          fi
+          rm -f bars.tar.enc
+
+      # Fails, on purpose, when an interval has bars for less than 90% of the
+      # tickers. The publish step below then never runs, so an empty database
+      # can't replace a good one, and the run shows as failed.
+      - name: Run daily snapshot
+        id: snapshot
+        env:
+          TIINGO_API_KEY: ${{ secrets.TIINGO_API_KEY }}
+        run: python -m smc_regime.daily_snapshot --intervals 1d,1h,1w,15m --start-date 2019-01-01 --rolling-intervals 15m --bar-store .cache/bars
+
+      - name: Pack price bars
+        id: pack
+        if: ${{ !cancelled() }}
+        shell: bash
+        env:
+          TIINGO_API_KEY: ${{ secrets.TIINGO_API_KEY }}
+        run: |
+          [ -n "$(find .cache/bars -name '*.npz' -print -quit 2>/dev/null)" ] || exit 0
+          tar -c -C .cache --exclude='*.tmp' bars | openssl enc -aes-256-cbc -pbkdf2 -pass env:TIINGO_API_KEY -out bars.tar.enc
+          ls -lh bars.tar.enc
+          echo "packed=true" >> "$GITHUB_OUTPUT"
+
+      - name: Keep price bars for the next run
+        if: ${{ !cancelled() && steps.pack.outputs.packed == 'true' }}
+        uses: actions/cache/save@v4
+        with:
+          path: bars.tar.enc
+          key: bars-v1-${{ github.run_id }}-${{ github.run_attempt }}
 
       # Grades were previously derived at export time and existed only
       # inside the published dashboard, so there was no way to ask what a
@@ -47,7 +98,10 @@ jobs:
       # its own step, not part of daily_snapshot, so a failure here is
       # visible on its own and leaves the snapshot and the published
       # database intact. See smc_regime/grade_report.py for reading it back.
+      # It needs the daily bars only, so it still runs when a later interval
+      # failed (2026-12-24: daily and hourly were fine, 15m was not).
       - name: Capture setup grades
+        if: ${{ !cancelled() && steps.snapshot.outputs.daily_ok == 'true' }}
         run: python -m smc_regime.capture_grades --interval 1d
 
       # Yahoo publishes only the UPCOMING report date and no source carries
@@ -57,6 +111,7 @@ jobs:
       # repetition. Its own step, like the grades: a failure here must not
       # take down the snapshot or the database it publishes.
       - name: Capture earnings dates
+        if: ${{ !cancelled() }}
         run: python -m smc_regime.earnings_history --capture
 
       # backtest_logs/smc_regime.db is rewritten in full every run and
@@ -67,6 +122,7 @@ jobs:
       # matters here, no metered storage/bandwidth, and it never touches
       # git history. See smc_regime/fetch_db.py for the download side.
       - name: Publish SQLite snapshot to GitHub Release
+        if: ${{ success() }}
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -78,6 +134,7 @@ jobs:
           gh release upload data-latest backtest_logs/smc_regime.db --clobber
 
       - name: Commit and push updated logs
+        if: ${{ !cancelled() }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"

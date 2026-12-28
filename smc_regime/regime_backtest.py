@@ -8,9 +8,13 @@ outcomes, rather than proxying regime with a whole-period snapshot.
 """
 from __future__ import annotations
 
+import os
+import sys
+from collections import Counter
 from concurrent.futures import ThreadPoolExecutor, as_completed
 
 import pandas as pd
+import requests
 
 from .backtest import backtest_strategy, vol_target_sizes
 from .data import fetch_ohlcv
@@ -35,8 +39,24 @@ _FETCH_WORKERS = 16
 DEFAULT_TARGET_VOL_PCT = 20.0
 
 
+def _why(ticker: str, exc: Exception) -> str:
+    """A failed fetch in a few words, the same words for every ticker it happens to. The request URL carries the
+    API key and this repository's logs are public, so the URL and the key never get through."""
+    if isinstance(exc, requests.HTTPError) and exc.response is not None:
+        text = f"HTTP {exc.response.status_code}: {exc.response.text}"
+    else:
+        text = f"{type(exc).__name__}: {exc}".split(" with url:")[0]
+    token = os.environ.get("TIINGO_API_KEY")
+    if token:
+        text = text.replace(token, "***")
+    return " ".join(text.replace(ticker, "<ticker>").split())[:160]
+
+
 def _fetch_all(tickers: list[str], period: str, interval: str, start_date: str | None) -> dict[str, pd.DataFrame]:
+    """Bars for every ticker that could be fetched. One bad ticker never stops the run, but the reasons are printed:
+    on 2026-12-24 all 415 failed on a used-up Tiingo allowance and the log said nothing."""
     dfs: dict[str, pd.DataFrame] = {}
+    reasons: Counter = Counter()
     with ThreadPoolExecutor(max_workers=_FETCH_WORKERS) as pool:
         futures = {
             pool.submit(fetch_ohlcv, ticker, period=period, interval=interval, start_date=start_date): ticker
@@ -46,8 +66,10 @@ def _fetch_all(tickers: list[str], period: str, interval: str, start_date: str |
             ticker = futures[future]
             try:
                 dfs[ticker] = future.result()
-            except Exception:
-                continue
+            except Exception as exc:
+                reasons[_why(ticker, exc)] += 1
+    for reason, n in reasons.most_common(3):
+        print(f"{interval}: {n} of {len(tickers)} tickers not fetched -- {reason}", file=sys.stderr)
     return dfs
 
 

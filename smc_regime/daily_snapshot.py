@@ -11,12 +11,15 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import sys
 from datetime import datetime, timezone
 from pathlib import Path
 
+from . import data as data_module
 from . import db as db_module
 from . import jsonfmt
+from .bar_store import BarStore
 from .regime_backtest import collect_trades, summarize_by_regime
 
 # 15m's rolling window is intentionally short relative to 1d/1h/1w's full
@@ -27,6 +30,18 @@ from .regime_backtest import collect_trades, summarize_by_regime
 # handles comfortably -- see --rolling-intervals below for how this stays
 # a rolling window even when --start-date anchors the other intervals.
 INTERVAL_PERIODS = {"1d": "2y", "1h": "730d", "1w": "5y", "15m": "730d"}
+
+# Share of the universe that must have bars for an interval to count. A good
+# night has 414 or 415 of 415; below this the vendor is failing, not a ticker.
+MIN_COVERAGE = 0.9
+
+
+def _tell_workflow(name: str, value: str) -> None:
+    """Set a step output when running in GitHub Actions; nothing elsewhere."""
+    path = os.environ.get("GITHUB_OUTPUT")
+    if path:
+        with open(path, "a", encoding="utf-8") as f:
+            f.write(f"{name}={value}\n")
 
 
 def run_snapshot(tickers: list[str], interval: str, conn=None, start_date: str | None = None, confirm_bars: int = 3) -> dict:
@@ -40,6 +55,7 @@ def run_snapshot(tickers: list[str], interval: str, conn=None, start_date: str |
         "period": period if not start_date else None,
         "start_date": start_date,
         "ticker_count": len(tickers),
+        "tickers_loaded": int(len(latest_regime)),
         "tickers_with_trades": int(trades["ticker"].nunique()) if not trades.empty else 0,
         "total_trades": int(len(trades)),
         "summary": [],
@@ -79,7 +95,15 @@ def main() -> None:
         help="require the regime to hold for this many consecutive bars before a trade's entry is tagged with it "
              "(--confirm-bars 1 disables confirmation, using the raw per-bar regime)",
     )
+    parser.add_argument("--bar-store", default=None, help="folder that keeps the price bars between runs, so only new ones are downloaded")
+    parser.add_argument(
+        "--min-coverage", type=float, default=MIN_COVERAGE,
+        help="stop with an error when fewer than this share of the tickers have bars for an interval",
+    )
     args = parser.parse_args()
+
+    store = BarStore(args.bar_store) if args.bar_store else None
+    data_module.use_store(store)
 
     rolling_intervals = {i.strip() for i in args.rolling_intervals.split(",") if i.strip()} if args.rolling_intervals else set()
 
@@ -133,10 +157,22 @@ def main() -> None:
         if not news_rows:
             print("news: nothing came back -- check TIINGO_API_KEY", file=sys.stderr)
 
+    failed = None
     with log_path.open("a") as f:
         for interval in intervals:
             start_date = None if interval in rolling_intervals else args.start_date
             record = run_snapshot(tickers, interval, conn=conn, start_date=start_date, confirm_bars=args.confirm_bars)
+            loaded = record["tickers_loaded"]
+            if loaded < args.min_coverage * len(tickers):
+                # Not logged, and nothing after it is tried: this record would
+                # say "no trades" where the truth is "no data", and the next
+                # interval asks the same vendor. The error exit is what keeps
+                # the workflow from publishing this database over a good one,
+                # which is exactly what happened on 2026-12-25.
+                failed = f"{interval}: bars for only {loaded} of {len(tickers)} tickers"
+                break
+            if interval == "1d":
+                _tell_workflow("daily_ok", "true")          # the grades need this interval alone
             # Sanitised for the same reason the dashboard payloads are: a
             # strategy whose every trade in a bucket is still open has no
             # realised mean, and json.dumps would write that as the bare
@@ -146,6 +182,11 @@ def main() -> None:
             print(f"{interval}: {record['total_trades']} trades across {record['tickers_with_trades']}/{record['ticker_count']} tickers")
 
     conn.close()
+    if store is not None:
+        print(store.summary())
+    if failed:
+        print(f"::error title=Snapshot incomplete::{failed}. Nothing is published; the last good database stays.")
+        sys.exit(1)
 
 
 if __name__ == "__main__":

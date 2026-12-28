@@ -28,4 +28,11 @@ It must be dropped from BOTH, and the test pins that -- plus the split date
 itself, because the recorded result table was produced at 2024-01-01 and the
 prose would otherwise quietly describe a different experiment.
 
+`test_bar_store.py` guards the bars the nightly keeps between runs. Daily
+prices are dividend-adjusted, so one dividend rewrites a ticker's whole
+history; a store that merely appended would drift from the vendor without
+any error. It runs three weeks of nights against a fake Tiingo and requires
+the stored route to return the plain download's frame exactly, every night,
+and that a refused download fails the run instead of publishing nothing.
+
 Bars are synthetic throughout -- these run without a Tiingo key.

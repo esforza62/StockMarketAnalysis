@@ -137,12 +137,13 @@ def main() -> None:
         db_module.upsert_macro_levels(conn, levels, datetime.now(timezone.utc).isoformat())
         print(f"macro: {len(levels)}/{len(macro_module.LEVELS)} levels")
         calendar = macro_module.load_calendar()
-        if macro_module.calendar_expired(calendar):
-            print(
-                f"macro: event calendar expired (covers through {calendar.get('covers_through')}) "
-                "-- refresh smc_regime/data/macro_calendar.json",
-                file=sys.stderr,
-            )
+        left = macro_module.days_left(calendar)
+        if left <= macro_module.EXPIRY_WARNING_DAYS:
+            # An annotation on the run's page, not only a log line: the log
+            # line alone went unread from 2026-11-06 to 2026-12-28.
+            state = "has expired" if left < 0 else f"runs out in {left} days"
+            print(f"::warning title=Economic calendar::It {state} (covers through {calendar.get('covers_through')}). "
+                  "Put next year's dates in smc_regime/macro_calendar_build.py and run it.")
 
     if not args.skip_news:
         # Never fatal: fetch_sentiment_batch swallows per-ticker failures and

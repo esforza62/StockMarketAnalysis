@@ -1183,6 +1183,7 @@
 {"as_of": "2026-11-03", "ticker": "SYF", "earnings_date": "2027-01-26", "is_estimate": true}
 {"as_of": "2026-12-01", "ticker": "SYF", "earnings_date": "2027-01-26", "is_estimate": false}
 {"as_of": "2026-12-08", "ticker": "SYF", "earnings_date": "2027-01-26", "is_estimate": true}
+{"as_of": "2026-12-31", "ticker": "SYF", "earnings_date": "2027-01-27", "is_estimate": false}
 {"as_of": "2026-09-12", "ticker": "SYK", "earnings_date": "2026-10-29", "is_estimate": true}
 {"as_of": "2026-10-02", "ticker": "SYK", "earnings_date": "2026-10-29", "is_estimate": false}
 {"as_of": "2026-10-31", "ticker": "SYK", "earnings_date": "2027-01-28", "is_estimate": true}
@@ -1297,6 +1298,7 @@
 {"as_of": "2026-10-29", "ticker": "UPS", "earnings_date": "2027-01-26", "is_estimate": true}
 {"as_of": "2026-11-25", "ticker": "UPS", "earnings_date": "2027-01-26", "is_estimate": false}
 {"as_of": "2026-12-01", "ticker": "UPS", "earnings_date": "2027-01-26", "is_estimate": true}
+{"as_of": "2026-12-31", "ticker": "UPS", "earnings_date": "2027-01-26", "is_estimate": false}
 {"as_of": "2026-09-12", "ticker": "USB", "earnings_date": "2026-10-15", "is_estimate": false}
 {"as_of": "2026-11-03", "ticker": "USB", "earnings_date": "2027-01-19", "is_estimate": false}
 {"as_of": "2026-11-25", "ticker": "USB", "earnings_date": "2027-01-15", "is_estimate": false}
